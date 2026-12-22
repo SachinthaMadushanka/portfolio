@@ -1,35 +1,36 @@
-import { HashRouter as Router, Routes, Route, Link } from "react-router-dom";
-import Home from "./pages/Home";
+﻿import { HashRouter, Routes, Route, Navigate } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import ScrollToTop from "./components/ScrollToTop";
+import Home, { About } from "./pages/Home";
 import Projects from "./pages/Projects";
 import Contact from "./pages/Contact";
 
-function App() {
+export default function App() {
   return (
-    <Router>
-      {/* Navbar */}
-      <nav className="flex justify-between items-center px-8 py-4 bg-gray-900 text-white shadow-md sticky top-0 z-50">
-        <h2 className="text-2xl font-bold tracking-wide"></h2>
-        <div className="space-x-6">
-          <Link to="/" className="hover:text-blue-400 transition-colors duration-300 font-medium">
-            Home
-          </Link>
-          <Link to="/projects" className="hover:text-blue-400 transition-colors duration-300 font-medium">
-            Projects
-          </Link>
-          <Link to="/contact" className="hover:text-blue-400 transition-colors duration-300 font-medium">
-            Contact
-          </Link>
-        </div>
-      </nav>
-
-      {/* Routes */}
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/contact" element={<Contact />} />
-      </Routes>
-    </Router>
+    <HashRouter>
+      <a
+        className="skip"
+        href="#main"
+        onClick={(event) => {
+          event.preventDefault();
+          document.getElementById("main").focus();
+        }}
+      >
+        Skip to content
+      </a>
+      <Navbar />
+      <main id="main" tabIndex={-1}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/projects" element={<Projects />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </main>
+      <Footer />
+      <ScrollToTop />
+    </HashRouter>
   );
 }
-
-export default App;
