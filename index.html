@@ -1,12 +1,22 @@
-<!DOCTYPE html>
+﻿<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio - Sachintha Madushanka</title>
+    <meta
+      name="description"
+      content="Sachintha Madushanka, full-stack developer and HNDIT student in Sri Lanka. Explore my Laravel, PHP and React projects and get in touch."
+    />
+    <title>Sachintha Madushanka | Full-stack Developer</title>
+    <script>
+      try {
+        if (localStorage.getItem("portfolio-theme") === "light")
+          document.documentElement.dataset.theme = "light";
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
-    <!-- Vite will inject the built JS automatically -->
-<script type="module" src="./src/main.jsx"></script>  </body>
+    <script type="module" src="./src/main.jsx"></script>
+  </body>
 </html>
